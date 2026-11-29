@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-date" id="hero-date"></p>
+    <h1 id="hero-title">Loading your day</h1>
+    <p class="hero-sub" id="hero-sub"></p>
+    <button class="btn btn-light" type="button" data-open-task>Add a task</button>
+  </div>
+  <div class="ring" role="img" id="ring" aria-label="Progress for today">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="ring-bg" cx="50" cy="50" r="42"/>
+      <circle class="ring-fg" id="ring-fg" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/>
+    </svg>
+    <div class="ring-label"><strong id="ring-pct">0%</strong><span>of today done</span></div>
+  </div>
+</section>
+
+<section class="stats" id="stats" aria-label="Task summary"></section>
+
+<div class="columns">
+  <section class="panel">
+    <div class="panel-head"><h2>Today</h2><a href="{{ url_for('tasks_page') }}">See all tasks</a></div>
+    <div id="today-list" class="task-list"></div>
+  </section>
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head"><h2>Overdue</h2></div>
+      <div id="overdue-list" class="task-list"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Next 7 days</h2></div>
+      <div id="upcoming-list" class="task-list"></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

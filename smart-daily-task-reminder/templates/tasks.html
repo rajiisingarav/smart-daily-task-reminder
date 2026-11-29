@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}All tasks{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>All tasks</h1>
+  <p id="result-count" class="muted" aria-live="polite"></p>
+</div>
+
+<form class="toolbar" id="filters" role="search" onsubmit="return false">
+  <label class="field search"><span class="sr-only">Search tasks</span>
+    <input type="search" id="f-q" placeholder="Search by title or details" autocomplete="off"></label>
+  <label class="field"><span>Status</span>
+    <select id="f-status">
+      <option value="all">All</option><option value="pending">Pending</option>
+      <option value="completed">Completed</option><option value="overdue">Overdue</option>
+    </select></label>
+  <label class="field"><span>Priority</span>
+    <select id="f-priority">
+      <option value="all">All</option><option value="High">High</option>
+      <option value="Medium">Medium</option><option value="Low">Low</option>
+    </select></label>
+  <label class="field"><span>Due</span>
+    <select id="f-due">
+      <option value="all">Any time</option><option value="today">Today</option>
+      <option value="week">Next 7 days</option>
+    </select></label>
+  <label class="field"><span>Sort by</span>
+    <select id="f-sort">
+      <option value="due">Due date</option><option value="priority">Priority</option>
+      <option value="newest">Newest first</option>
+    </select></label>
+  <button type="button" class="btn btn-ghost" id="f-reset">Clear filters</button>
+</form>
+
+<div id="task-list" class="task-list"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>{% endblock %}

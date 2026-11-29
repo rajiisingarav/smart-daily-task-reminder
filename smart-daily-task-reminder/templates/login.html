@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<div class="auth">
+  <section class="auth-intro">
+    <h1>Know what is due before it is late.</h1>
+    <p>Plan your day, set priorities and get reminded about upcoming deadlines.</p>
+    <ul>
+      <li>A dashboard built around today</li>
+      <li>High, medium and low priorities</li>
+      <li>Reminders for overdue and upcoming tasks</li>
+    </ul>
+  </section>
+  <section class="auth-card">
+    <h2>Log in</h2>
+    {% include "_flash.html" %}
+    <form method="post" action="{{ url_for('login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label class="field"><span>Email</span>
+        <input type="email" name="email" value="{{ email }}" autocomplete="email" required autofocus></label>
+      <label class="field"><span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <p class="demo-note">Try the demo account: <strong>{{ demo_email }}</strong> / <strong>{{ demo_password }}</strong></p>
+  </section>
+</div>
+{% endblock %}

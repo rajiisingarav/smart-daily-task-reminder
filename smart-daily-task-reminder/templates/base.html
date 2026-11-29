@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}{% endblock %} | Smart Daily Task Reminder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% if session.get('user_id') %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3555e6"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Smart Daily Reminder</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('tasks_page') }}" class="{{ 'active' if request.endpoint == 'tasks_page' }}">All tasks</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-primary" type="button" data-open-task>New task</button>
+      <div class="bell-wrap">
+        <button id="bell-btn" class="icon-btn" type="button" aria-label="Reminders" aria-expanded="false" aria-controls="bell-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span id="bell-count" class="badge" hidden>0</span>
+        </button>
+        <div id="bell-panel" class="bell-panel" hidden>
+          <h2>Reminders</h2>
+          <div id="bell-list"></div>
+          <button id="enable-alerts" class="btn btn-ghost btn-small" type="button" hidden>Turn on desktop alerts</button>
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <span class="user-name">{{ user_name }}</span>
+        <button class="btn btn-ghost btn-small" type="submit">Log out</button>
+      </form>
+    </div>
+  </header>
+{% endif %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+{% if session.get('user_id') %}
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" novalidate>
+      <h2 id="dialog-title">New task</h2>
+      <input type="hidden" id="task-id">
+      <label class="field">
+        <span>Title</span>
+        <input type="text" id="task-title" maxlength="120" placeholder="What needs to be done?" required>
+        <small class="field-error" data-error-for="title"></small>
+      </label>
+      <label class="field">
+        <span>Details (optional)</span>
+        <textarea id="task-description" rows="3" maxlength="1000" placeholder="Add notes, links or steps"></textarea>
+        <small class="field-error" data-error-for="description"></small>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Due date</span>
+          <input type="date" id="task-due-date" required>
+          <small class="field-error" data-error-for="due_date"></small>
+        </label>
+        <label class="field">
+          <span>Due time (optional)</span>
+          <input type="time" id="task-due-time">
+          <small class="field-error" data-error-for="due_time"></small>
+        </label>
+      </div>
+      <fieldset class="field">
+        <legend>Priority</legend>
+        <div class="seg">
+          <label class="seg-high"><input type="radio" name="priority" value="High"><span>High</span></label>
+          <label class="seg-medium"><input type="radio" name="priority" value="Medium" checked><span>Medium</span></label>
+          <label class="seg-low"><input type="radio" name="priority" value="Low"><span>Low</span></label>
+        </div>
+        <small class="field-error" data-error-for="priority"></small>
+      </fieldset>
+      <p class="form-error" id="task-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="task-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="task-save">Save task</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
